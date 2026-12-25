@@ -215,7 +215,13 @@ function mostrarCapitulo(indice) {
 
     btnAnterior.innerText = indice === 0 ? "← Cerrar libro" : "← Anterior";
     btnSiguiente.innerText = indice === capitulos.length - 1 ? "Cerrar libro 📖" : "Siguiente →";
+
+    // Sube automáticamente arriba del todo en móvil y en PC
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    const textoEl = document.getElementById("cap-texto");
+    if (textoEl) textoEl.scrollTop = 0;
 }
+
 
 function cambiarCapitulo(direccion) {
     const nuevoIndice = indiceActual + direccion;
