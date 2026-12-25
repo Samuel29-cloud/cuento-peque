@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Nuestra Historia 📖❤️</title>
+    <link rel="stylesheet" href="cuento.css">
+</head>
+<body>
+
+    <!-- Aviso solo visible en móvil si lo tiene en vertical -->
+    <div class="aviso-girar">
+        <div class="icono-girar">📱↻</div>
+        <p>Gira tu móvil en horizontal para abrir nuestro cuento ❤️</p>
+    </div>
+
+    <div class="escena-libro">
+        <div class="libro" id="libro">
+            
+            <!-- LIBRO ABIERTO (DOS PÁGINAS ENFRENTADAS) -->
+            <div class="libro-abierto">
+                
+                <!-- PÁGINA IZQUIERDA (Título, Fecha y Foto/Adorno) -->
+                <div class="pagina-izquierda">
+                    <div class="cabecera-capitulo">
+                        <span class="numero-capitulo" id="cap-numero"></span>
+                        <span class="fecha-capitulo" id="cap-fecha"></span>
+                    </div>
+                    <h2 id="cap-titulo"></h2>
+                    <div class="marco-foto" id="cap-foto-contenedor"></div>
+                    <button class="btn-secundario" id="btn-anterior" onclick="cambiarCapitulo(-1)">← Cerrar</button>
+                </div>
+
+                <!-- PLIEGUE CENTRAL DEL LIBRO -->
+                <div class="pliegue-central"></div>
+
+                <!-- PÁGINA DERECHA (Texto de la historia) -->
+                <div class="pagina-derecha">
+                    <div class="barra-progreso-fondo">
+                        <div class="barra-progreso-relleno" id="barra-progreso"></div>
+                    </div>
+                    <div class="texto-cuento" id="cap-texto"></div>
+                    <div class="pie-derecha">
+                        <button class="btn-principal" id="btn-siguiente" onclick="cambiarCapitulo(1)">Siguiente página →</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- PORTADA FRONTAL (Centrada cuando está cerrado, gira al abrir) -->
+            <div class="tapa-libro" onclick="abrirLibro()">
+                <div class="lomo-libro"></div>
+                <div class="marco-dorado">
+                    <div class="adorno">✨ 📖 ✨</div>
+                    <span class="etiqueta-portada">Nuestra Historia</span>
+                    <h1>El comienzo de<br>nosotros</h1>
+                    <p class="subtitulo-portada">Un pequeño cuento sobre cómo empezamos a escribir lo nuestro ❤️</p>
+                    <span class="btn-abrir-tapa">Toca para abrir el libro →</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="cuento.js"></script>
+</body>
+</html>

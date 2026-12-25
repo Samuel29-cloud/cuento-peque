@@ -1,0 +1,281 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Georgia, serif;
+    background: radial-gradient(circle at center, #2d1436 0%, #120718 100%);
+    min-height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    overflow: hidden;
+}
+
+/* Aviso automático si el móvil está en vertical */
+.aviso-girar {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #120718;
+    color: #fff8e7;
+    z-index: 100;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+}
+
+.icono-girar {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    animation: balanceo 1.5s infinite ease-in-out;
+}
+
+@keyframes balanceo {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(-90deg); }
+}
+
+@media (max-width: 768px) and (orientation: portrait) {
+    .aviso-girar { display: flex; }
+    .escena-libro { display: none; }
+}
+
+/* Escena del libro abierto en horizontal */
+.escena-libro {
+    width: 100%;
+    max-width: 860px;
+    height: min(520px, 88dvh);
+    perspective: 1800px;
+}
+
+.libro {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+/* =========================================
+   TAPA CERRADA (Centrada antes de abrir)
+   ========================================= */
+.tapa-libro {
+    position: absolute;
+    width: 50%;
+    left: 25%;
+    top: 0;
+    bottom: 0;
+    background: linear-gradient(145deg, #6b0f2b 0%, #3d0616 100%);
+    border-radius: 6px 18px 18px 6px;
+    padding: 18px 16px 18px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    -webkit-transform-origin: left center;
+    transform-origin: left center;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), left 0.5s ease, opacity 0.4s ease 0.4s;
+    box-shadow: 
+        4px 4px 0 #e6ccb2,
+        7px 7px 0 #b08968,
+        15px 20px 40px rgba(0, 0, 0, 0.85);
+}
+
+.lomo-libro {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 20px;
+    background: linear-gradient(90deg, #24030d, #540920, #24030d);
+    border-radius: 6px 0 0 6px;
+    border-right: 2px solid #b8860b;
+}
+
+.marco-dorado {
+    border: 2px solid #d4af37;
+    outline: 1px solid rgba(212, 175, 55, 0.4);
+    outline-offset: -5px;
+    border-radius: 10px;
+    height: 100%;
+    padding: 20px 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+}
+
+.adorno { font-size: 1.6rem; }
+.etiqueta-portada { color: #f3d58d; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 2px; }
+.tapa-libro h1 { font-family: Georgia, serif; font-size: clamp(1.4rem, 3vw, 2rem); color: #fff8e7; line-height: 1.2; }
+.subtitulo-portada { color: #f4acb7; font-size: 0.85rem; line-height: 1.4; }
+.btn-abrir-tapa {
+    background: linear-gradient(135deg, #d4af37, #f3d58d);
+    color: #3d0616;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+.libro.abierto .tapa-libro {
+    left: 50%;
+    transform: rotateY(-180deg);
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* =========================================
+   DOS PÁGINAS ENFRENTADAS (LIBRO ABIERTO)
+   ========================================= */
+.libro-abierto {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    background: #fffcf7;
+    border-radius: 14px;
+    box-shadow: 
+        0 6px 0 #e6ccb2,
+        0 10px 0 #b08968,
+        0 20px 45px rgba(0, 0, 0, 0.8);
+    overflow: hidden;
+    border: 2px solid #d5b895;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.45s ease 0.25s;
+}
+
+.libro.abierto .libro-abierto {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.pagina-izquierda, .pagina-derecha {
+    flex: 1;
+    height: 100%;
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+}
+
+.pagina-izquierda {
+    background: linear-gradient(90deg, #fffcf7 92%, #e8dcc8 100%);
+}
+
+.pagina-derecha {
+    background: linear-gradient(90deg, #e8dcc8 0%, #fffcf7 8%);
+}
+
+.pliegue-central {
+    width: 2px;
+    background: rgba(139, 94, 52, 0.35);
+    height: 100%;
+}
+
+.cabecera-capitulo {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #9d0208;
+    text-transform: uppercase;
+}
+
+.pagina-izquierda h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+    color: #4a051c;
+    margin: 10px 0;
+    line-height: 1.25;
+}
+
+.marco-foto {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 8px 0 14px;
+    overflow: hidden;
+    /* Quitamos el fondo y borde fijo gigante para que no sobren huecos vacíos */
+    background: transparent;
+    border: none;
+}
+
+.foto-capitulo {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    /* Marco estilo fotografía impresa pegado directamente a la imagen */
+    padding: 6px;
+    background: #ffffff;
+    border: 1px solid #d5b895;
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+}
+
+.barra-progreso-fondo {
+    width: 100%;
+    height: 5px;
+    background: #ede0d4;
+    border-radius: 5px;
+    margin-bottom: 14px;
+    flex-shrink: 0;
+}
+
+.barra-progreso-relleno {
+    height: 100%;
+    width: 20%;
+    background: linear-gradient(90deg, #800f2f, #c9184a);
+    border-radius: 5px;
+    transition: width 0.4s ease;
+}
+
+.texto-cuento {
+    flex: 1;
+    overflow-y: auto;
+    font-size: clamp(0.95rem, 1.8vw, 1.05rem);
+    line-height: 1.68;
+    color: #3d2c24;
+    white-space: pre-line;
+    padding-right: 6px;
+}
+
+.texto-cuento::first-letter {
+    font-family: Georgia, serif;
+    font-size: 2.2rem;
+    font-weight: bold;
+    color: #9d0208;
+    float: left;
+    line-height: 1;
+    margin-right: 7px;
+}
+
+.pie-derecha {
+    margin-top: 12px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.btn-principal, .btn-secundario {
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+}
+
+.btn-principal { background: #800f2f; color: white; }
+.btn-secundario { background: #e6ccb2; color: #4a051c; align-self: flex-start; }
