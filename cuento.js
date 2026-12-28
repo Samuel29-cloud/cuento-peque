@@ -124,7 +124,7 @@ Era el directo de un hombre cuya única misión era unir personas y crear amista
         numero: "Capítulo XII",
         fecha: "Juntitos",
         titulo: "Feliz 1 año y 5 meses",
-        foto: "",  
+        foto: "IMG-20261228-WA0016.jpg",  
         texto: `Y por fin se acabó la espera. El rey cruzó la distancia que los separaba y, al volver a abrazar a su reina, el mundo entero volvió a encajar en su sitio.
 
         Ahora ya no hay pantallas ni kilómetros de por medio: por fin caminan de la mano por las tierras de la reina, compartiendo risas, miradas cómplices y esa magia especial que solo existe cuando están uno al lado del otro en Navidad.
